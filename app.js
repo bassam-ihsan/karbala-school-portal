@@ -1,194 +1,201 @@
 
-const body = document.body;
-const drawer = document.getElementById("drawer");
-const shade = document.getElementById("shade");
-const toast = document.getElementById("toast");
+"use strict";
 
-const schoolLogo = "./assets/school-logo-icon.png";
+/* ==========================================
+   KARBALA SCHOOL PORTAL
+   Application Navigation Controller
+   ========================================== */
 
-const portals = {
-  "الجدول الأسبوعي": {
-    icon: "📅",
-    color: "#e7f3fc",
-    description: "تابع حصصك ودروسك خلال أيام الأسبوع",
-    items: ["الأحد", "الاثنين", "الثلاثاء", "الأربعاء", "الخميس"]
-  },
+(() => {
+  const app = document.getElementById("app");
+  const drawer = document.getElementById("drawer");
+  const shade = document.getElementById("shade");
+  const menuBtn = document.getElementById("menuBtn");
+  const closeBtn = document.getElementById("closeBtn");
+  const notificationBtn = document.getElementById("notificationBtn");
+  const toast = document.getElementById("toast");
 
-  "الجدول اليومي": {
-    icon: "🗓️",
-    color: "#e7f3fc",
-    description: "تعرف على دروسك لهذا اليوم",
-    items: ["الحصة الأولى", "الحصة الثانية", "الحصة الثالثة", "الحصة الرابعة", "الحصة الخامسة"]
-  },
+  const pages = {
+    home: "homePage",
+    daily: "dailyPage",
+    weekly: "weeklyPage",
+    messages: "messagesPage",
+    scientific: "scientificPage",
+    admin: "adminPage",
+    library: "libraryPage",
+    student: "studentPage",
+    about: "aboutPage"
+  };
 
-  "التواصل مع المدرسين": {
-    icon: "💬",
-    color: "#edf4d9",
-    description: "بوابة التواصل المدرسي",
-    items: ["اختيار المدرس", "الرسائل", "المحادثات"]
-  },
+  const pageTitles = {
+    home: "الرئيسية",
+    daily: "الجدول اليومي",
+    weekly: "الجدول الأسبوعي",
+    messages: "التواصل مع المدرسين",
+    scientific: "التبليغات العلمية",
+    admin: "التبليغات الإدارية",
+    library: "المكتبة الإلكترونية",
+    student: "ملف الطالب",
+    about: "عن المدرسة"
+  };
 
-  "التبليغات العلمية": {
-    icon: "🎓",
-    color: "#f7f0df",
-    description: "آخر الأخبار والتعليمات العلمية",
-    items: ["التبليغات الجديدة", "الواجبات", "مواعيد الامتحانات"]
-  },
+  let currentPage = "home";
+  let toastTimer = null;
 
-  "التبليغات الإدارية": {
-    icon: "📢",
-    color: "#f0edfa",
-    description: "إعلانات وتوجيهات إدارة المدرسة",
-    items: ["إعلانات الإدارة", "التوجيهات", "الأخبار المدرسية"]
-  },
+  /* ---------- Notifications ---------- */
 
-  "المكتبة الإلكترونية": {
-    icon: "📚",
-    color: "#e5f3ed",
-    description: "مكتبة المواد والمصادر الدراسية",
-    items: ["الكتب المدرسية", "الملخصات", "المصادر التعليمية"]
-  },
+  function showToast(message) {
+    if (!toast) return;
 
-  "عن المدرسة": {
-    icon: "🏫",
-    color: "#eaf0f2",
-    description: "إعدادية كربلاء، تاريخ من العلم والمعرفة",
-    items: ["تاريخ المدرسة", "تأسست سنة 1930", "رسالة المدرسة"]
-  },
+    toast.textContent = message;
+    toast.classList.add("show");
 
-  "معلومات الطالب": {
-    icon: "👨‍🎓",
-    color: "#e7f3fc",
-    description: "المعلومات الدراسية للطالب",
-    items: ["الاسم", "الصف", "الشعبة"]
-  }
-};
+    clearTimeout(toastTimer);
 
-function closeMenu() {
-  body.classList.remove("open");
-}
-
-document.getElementById("menuBtn").onclick = () => {
-  body.classList.add("open");
-};
-
-document.getElementById("closeBtn").onclick = closeMenu;
-shade.onclick = closeMenu;
-
-let portalPage = null;
-
-function showPortal(name) {
-  const portal = portals[name];
-
-  if (!portal) {
-    showToast("هذا القسم قيد التجهيز");
-    return;
+    toastTimer = setTimeout(() => {
+      toast.classList.remove("show");
+    }, 2600);
   }
 
-  closeMenu();
+  /* ---------- Navigation ---------- */
 
-  if (!portalPage) {
-    portalPage = document.createElement("main");
-    portalPage.id = "portalPage";
-    document.body.appendChild(portalPage);
-  }
-
-  const rows = portal.items.map((item, index) => `
-    <div class="portal-row">
-      <span class="portal-number">${index + 1}</span>
-      <span>${item}</span>
-      <span class="portal-arrow">←</span>
-    </div>
-  `).join("");
-
-  portalPage.innerHTML = `
-    <header class="portal-header">
-      <button class="portal-back" id="portalBack">→</button>
-
-      <div class="portal-brand">
-        <img src="${schoolLogo}" alt="شعار إعدادية كربلاء">
-        <div>
-          <b>إعدادية كربلاء</b>
-          <small>البوابة المدرسية</small>
-        </div>
-      </div>
-    </header>
-
-    <section class="portal-hero" style="background:${portal.color}">
-      <div class="portal-symbol">${portal.icon}</div>
-      <span>بوابة المدرسة</span>
-      <h1>${name}</h1>
-      <p>${portal.description}</p>
-    </section>
-
-    <section class="portal-content">
-      <h2>الخدمات المتاحة</h2>
-      <div class="portal-list">
-        ${rows}
-      </div>
-
-      <div class="portal-notice">
-        <span>ℹ️</span>
-        <div>
-          <b>تنويه</b>
-          <p>هذه البوابة في مرحلة التصميم والتجهيز، وستُفعّل خدماتها بعد إعداد البيانات والنظام.</p>
-        </div>
-      </div>
-    </section>
-
-    <footer class="portal-footer">
-      إعدادية كربلاء • منذ 1930
-    </footer>
-  `;
-
-  document.querySelector(".app").style.display = "none";
-  document.getElementById("portalBack").onclick = goHome;
-
-  window.scrollTo(0, 0);
-}
-
-function goHome() {
-  if (portalPage) {
-    portalPage.remove();
-    portalPage = null;
-  }
-
-  document.querySelector(".app").style.display = "";
-  window.scrollTo(0, 0);
-}
-
-function showToast(message) {
-  toast.textContent = message;
-  toast.classList.add("show");
-
-  clearTimeout(window.portalToastTimer);
-
-  window.portalToastTimer = setTimeout(() => {
-    toast.classList.remove("show");
-  }, 2500);
-}
-
-document.querySelectorAll("[data-page]").forEach(button => {
-  button.addEventListener("click", () => {
-    const name = button.dataset.page;
-
-    if (name === "الرئيسية") {
-      goHome();
-      closeMenu();
+  function navigateTo(pageName) {
+    if (!pages[pageName]) {
+      showToast("القسم المطلوب غير متوفر حالياً");
       return;
     }
 
-    showPortal(name);
-  });
-});
+    Object.values(pages).forEach(id => {
+      const page = document.getElementById(id);
+      if (page) page.classList.remove("active");
+    });
 
-// تسجيل Service Worker
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker
-      .register("./service-worker.js")
-      .catch(error => {
-        console.error("Service Worker error:", error);
-      });
+    const target = document.getElementById(pages[pageName]);
+
+    if (!target) {
+      showToast("تعذر تحميل القسم");
+      return;
+    }
+
+    if (pageName !== "home") {
+      target.classList.add("active");
+    }
+
+    currentPage = pageName;
+
+    document.title =
+      pageTitles[pageName] + " | إعدادية كربلاء";
+
+    closeDrawer();
+
+    window.scrollTo({
+      top: 0,
+      behavior: "smooth"
+    });
+
+    document.querySelectorAll("[data-page]").forEach(button => {
+      const isActive = button.dataset.page === pageName;
+      button.setAttribute(
+        "aria-current",
+        isActive ? "page" : "false"
+      );
+    });
+
+    if (window.location.hash !== "#" + pageName) {
+      history.replaceState(
+        { page: pageName },
+        "",
+        pageName === "home" ? location.pathname : "#" + pageName
+      );
+    }
+  }
+
+  /* ---------- Drawer ---------- */
+
+  function openDrawer() {
+    if (!app || !drawer) return;
+
+    app.classList.add("open");
+    drawer.setAttribute("aria-hidden", "false");
+
+    if (shade) shade.setAttribute("aria-hidden", "false");
+
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeDrawer() {
+    if (!app || !drawer) return;
+
+    app.classList.remove("open");
+    drawer.setAttribute("aria-hidden", "true");
+
+    if (shade) shade.setAttribute("aria-hidden", "true");
+
+    document.body.style.overflow = "";
+  }
+
+  menuBtn?.addEventListener("click", openDrawer);
+  closeBtn?.addEventListener("click", closeDrawer);
+  shade?.addEventListener("click", closeDrawer);
+
+  /* ---------- All Page Buttons ---------- */
+
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-page]");
+
+    if (!button) return;
+
+    const pageName = button.dataset.page;
+
+    if (pageName) {
+      navigateTo(pageName);
+    }
   });
-}
+
+  /* ---------- Keyboard Support ---------- */
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeDrawer();
+    }
+  });
+
+  /* ---------- Notification Button ---------- */
+
+  notificationBtn?.addEventListener("click", () => {
+    showToast("لا توجد تنبيهات جديدة في هذا النموذج التجريبي");
+  });
+
+  /* ---------- Browser Back / Forward ---------- */
+
+  window.addEventListener("popstate", () => {
+    const requestedPage = location.hash.replace("#", "");
+    navigateTo(pages[requestedPage] ? requestedPage : "home");
+  });
+
+  /* ---------- Initial State ---------- */
+
+  function initializePortal() {
+    Object.values(pages).forEach(id => {
+      const page = document.getElementById(id);
+      if (page) page.classList.remove("active");
+    });
+
+    const initialPage = location.hash.replace("#", "");
+
+    navigateTo(pages[initialPage] ? initialPage : "home");
+
+    closeDrawer();
+
+    console.info(
+      "Karbala School Portal initialized successfully."
+    );
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initializePortal);
+  } else {
+    initializePortal();
+  }
+})();
+
