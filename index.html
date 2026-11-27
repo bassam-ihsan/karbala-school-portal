@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -41,6 +40,15 @@
       object-fit: contain;
     }
 
+    .student-credit {
+      font-family: "Tajawal", "Noto Naskh Arabic", sans-serif;
+      font-size: 13px;
+      font-weight: 400;
+      color: #82958a;
+      letter-spacing: 0.3px;
+      margin-top: -12px;
+    }
+
     #schoolSplash h2 {
       color: #174b24;
       font-size: 23px;
@@ -62,7 +70,9 @@
     }
 
     @keyframes schoolSpin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     .brand img,
@@ -75,63 +85,115 @@
 
 <body>
 
+<!-- شاشة البداية -->
 <div id="schoolSplash">
-  <img src="./assets/school-logo-icon.png" alt="شعار إعدادية كربلاء">
+
+  <img
+    src="./assets/school-logo-icon.png"
+    alt="شعار إعدادية كربلاء"
+  >
+
+  <div class="student-credit">الطالب بسام إحسان</div>
+
   <h2>إعدادية كربلاء</h2>
+
   <p>تأسست سنة 1930م</p>
+
   <div class="loader"></div>
+
 </div>
 
+<!-- التطبيق -->
 <div class="app">
 
+  <!-- الشريط العلوي -->
   <header class="top">
-    <button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button>
+
+    <button class="icon-btn" id="menuBtn" aria-label="القائمة">
+      ☰
+    </button>
 
     <div class="brand">
-      <img src="./assets/school-logo-icon.png" alt="شعار إعدادية كربلاء">
+
+      <img
+        src="./assets/school-logo-icon.png"
+        alt="شعار إعدادية كربلاء"
+      >
+
       <div>
         <b>إعدادية كربلاء</b>
         <small>تأسست سنة 1930م</small>
       </div>
+
     </div>
 
-    <button class="icon-btn bell" aria-label="التبليغات">♧<i></i></button>
+    <button class="icon-btn bell" aria-label="التبليغات">
+      ♧<i></i>
+    </button>
+
   </header>
 
+  <!-- الواجهة الرئيسية -->
   <section class="hero">
+
     <div class="hero-copy">
+
       <span class="eyebrow">البوابة المدرسية</span>
-      <h1>أهلاً بك في<br>إعدادية كربلاء</h1>
+
+      <h1>
+        أهلاً بك في<br>
+        إعدادية كربلاء
+      </h1>
+
       <p>كل ما تحتاجه في مدرستك، بمكان واحد.</p>
+
     </div>
+
     <div class="hero-mark">1930</div>
+
   </section>
 
+  <!-- جدول اليوم -->
   <section class="today">
+
     <div class="section-title">
+
       <div>
         <span class="kicker">نظرة سريعة</span>
         <h2>جدول اليوم</h2>
       </div>
+
       <span class="date">اليوم الدراسي</span>
+
     </div>
 
     <div class="empty-schedule">
+
       <div class="calendar">▦</div>
+
       <div>
         <b>سيظهر جدولك هنا</b>
-        <small>تُضاف الجداول عند تجهيز بيانات الصفوف والشعب.</small>
+        <small>
+          تُضاف الجداول عند تجهيز بيانات الصفوف والشعب.
+        </small>
       </div>
+
       <span class="arrow">←</span>
+
     </div>
+
   </section>
 
+  <!-- خدمات المدرسة -->
   <section class="section">
+
     <div class="section-title">
+
       <div>
         <span class="kicker">خدمات المدرسة</span>
         <h2>استكشف الأقسام</h2>
       </div>
+
     </div>
 
     <div class="tiles">
@@ -173,20 +235,28 @@
       </button>
 
     </div>
+
   </section>
 
   <footer>
-    إعدادية كربلاء <span>•</span> العلم والمعرفة منذ 1930
+    إعدادية كربلاء
+    <span>•</span>
+    العلم والمعرفة منذ 1930
   </footer>
 
 </div>
 
+<!-- القائمة الجانبية -->
 <div class="shade" id="shade"></div>
 
 <aside class="drawer" id="drawer">
 
   <div class="drawer-head">
-    <img src="./assets/school-logo-icon.png" alt="شعار إعدادية كربلاء">
+
+    <img
+      src="./assets/school-logo-icon.png"
+      alt="شعار إعدادية كربلاء"
+    >
 
     <div>
       <b>إعدادية كربلاء</b>
@@ -194,35 +264,72 @@
     </div>
 
     <button id="closeBtn">×</button>
+
   </div>
 
   <div class="drawer-label">القائمة الرئيسية</div>
 
-  <button class="nav-item" data-page="الرئيسية">⌂ <span>الرئيسية</span></button>
-  <button class="nav-item" data-page="معلومات الطالب">▤ <span>معلومات الطالب</span></button>
-  <button class="nav-item" data-page="الجدول اليومي">▦ <span>الجدول اليومي</span></button>
-  <button class="nav-item" data-page="الجدول الأسبوعي">▦ <span>الجدول الأسبوعي</span></button>
-  <button class="nav-item" data-page="التواصل مع المدرسين">✉ <span>التواصل مع المدرسين</span></button>
-  <button class="nav-item" data-page="التبليغات العلمية">♢ <span>التبليغات العلمية</span></button>
-  <button class="nav-item" data-page="التبليغات الإدارية">▤ <span>التبليغات الإدارية</span></button>
-  <button class="nav-item" data-page="المكتبة الإلكترونية">▣ <span>المكتبة الإلكترونية</span></button>
-  <button class="nav-item" data-page="عن المدرسة">ⓘ <span>عن المدرسة</span></button>
+  <button class="nav-item" data-page="الرئيسية">
+    ⌂ <span>الرئيسية</span>
+  </button>
+
+  <button class="nav-item" data-page="معلومات الطالب">
+    ▤ <span>معلومات الطالب</span>
+  </button>
+
+  <button class="nav-item" data-page="الجدول اليومي">
+    ▦ <span>الجدول اليومي</span>
+  </button>
+
+  <button class="nav-item" data-page="الجدول الأسبوعي">
+    ▦ <span>الجدول الأسبوعي</span>
+  </button>
+
+  <button class="nav-item" data-page="التواصل مع المدرسين">
+    ✉ <span>التواصل مع المدرسين</span>
+  </button>
+
+  <button class="nav-item" data-page="التبليغات العلمية">
+    ♢ <span>التبليغات العلمية</span>
+  </button>
+
+  <button class="nav-item" data-page="التبليغات الإدارية">
+    ▤ <span>التبليغات الإدارية</span>
+  </button>
+
+  <button class="nav-item" data-page="المكتبة الإلكترونية">
+    ▣ <span>المكتبة الإلكترونية</span>
+  </button>
+
+  <button class="nav-item" data-page="عن المدرسة">
+    ⓘ <span>عن المدرسة</span>
+  </button>
 
 </aside>
 
+<!-- التنبيه -->
 <div class="toast" id="toast">
   هذه واجهة تجريبية؛ ستُفعّل الوظائف بعد بناء النظام.
 </div>
 
+<!-- تشغيل شاشة البداية -->
 <script>
   window.addEventListener("load", function () {
+
     setTimeout(function () {
+
       const splash = document.getElementById("schoolSplash");
-      if (splash) splash.classList.add("hide");
+
+      if (splash) {
+        splash.classList.add("hide");
+      }
+
     }, 1800);
+
   });
 </script>
 
+<!-- ملف وظائف التطبيق -->
 <script src="./app.js"></script>
 
 </body>
