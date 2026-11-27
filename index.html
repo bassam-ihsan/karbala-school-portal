@@ -1,45 +1,228 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#80c9e8">
-<title>إعدادية كربلاء</title>
-<link rel="stylesheet" href="style.css">
-<link rel="manifest" href="./manifest.webmanifest">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#80c9e8">
+  <meta name="description" content="البوابة الإلكترونية لإعدادية كربلاء">
+  <title>إعدادية كربلاء</title>
+
+  <link rel="stylesheet" href="./style.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+
+  <style>
+    #splash {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: linear-gradient(145deg, #e8f5fc, #ffffff, #edf4d9);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      transition: opacity .7s ease, visibility .7s ease;
+    }
+
+    #splash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #splash img {
+      width: 145px;
+      height: 145px;
+      object-fit: contain;
+      background: white;
+      border-radius: 28px;
+      padding: 12px;
+      box-shadow: 0 12px 35px #234b2920;
+      animation: logo-in 1s ease both;
+    }
+
+    #splash h1 {
+      color: #315b75;
+      font-family: Cairo, sans-serif;
+      font-size: 23px;
+      margin: 22px 0 4px;
+      animation: fade-in 1.2s ease both;
+    }
+
+    #splash p {
+      color: #718078;
+      font-family: Cairo, sans-serif;
+      font-size: 13px;
+      margin: 0;
+    }
+
+    #splash .year {
+      color: #6c9b82;
+      font-size: 12px;
+      margin-top: 8px;
+    }
+
+    #splash .loader {
+      width: 42px;
+      height: 42px;
+      border: 3px solid #dcebf0;
+      border-top-color: #70b8ed;
+      border-radius: 50%;
+      margin-top: 35px;
+      animation: spin .9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes logo-in {
+      from { opacity: 0; transform: translateY(18px) scale(.9); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes fade-in {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      #splash, #splash img, #splash h1, #splash .loader {
+        animation: none;
+        transition: none;
+      }
+    }
+  </style>
 </head>
+
 <body>
-<div class="app">
-<header class="top">
-  <button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button>
-  <div class="brand"><img src="assets/school-logo.jpg" alt="شعار إعدادية كربلاء"><div><b>إعدادية كربلاء</b><small>تأسست سنة 1930م</small></div></div>
-  <button class="icon-btn bell" aria-label="التبليغات">♧<i></i></button>
-</header>
-<section class="hero">
-  <div class="hero-copy"><span class="eyebrow">البوابة المدرسية</span><h1>أهلاً بك في<br>إعدادية كربلاء</h1><p>كل ما تحتاجه في مدرستك، بمكان واحد.</p></div>
-  <div class="hero-mark">1930</div>
-</section>
-<section class="today">
-  <div class="section-title"><div><span class="kicker">نظرة سريعة</span><h2>جدول اليوم</h2></div><span class="date">اليوم الدراسي</span></div>
-  <div class="empty-schedule"><div class="calendar">▦</div><div><b>سيظهر جدولك هنا</b><small>تُضاف الجداول عند تجهيز بيانات الصفوف والشعب.</small></div><span class="arrow">←</span></div>
-</section>
-<section class="section">
-  <div class="section-title"><div><span class="kicker">خدمات المدرسة</span><h2>استكشف الأقسام</h2></div></div>
-  <div class="tiles">
-    <button class="tile blue" data-page="الجدول الأسبوعي"><span class="tile-icon">▦</span><b>الجدول الأسبوعي</b><small>الحصص وأوقات الدروس</small></button>
-    <button class="tile green" data-page="التواصل مع المدرسين"><span class="tile-icon">✉</span><b>التواصل مع المدرسين</b><small>مراسلات خاصة وآمنة</small></button>
-    <button class="tile cream" data-page="التبليغات العلمية"><span class="tile-icon">♢</span><b>التبليغات العلمية</b><small>آخر المستجدات الدراسية</small></button>
-    <button class="tile lilac" data-page="التبليغات الإدارية"><span class="tile-icon">▤</span><b>التبليغات الإدارية</b><small>إعلانات إدارة المدرسة</small></button>
-    <button class="tile mint" data-page="المكتبة الإلكترونية"><span class="tile-icon">▣</span><b>المكتبة الإلكترونية</b><small>الكتب والمواد الدراسية PDF</small></button>
-    <button class="tile slate" data-page="عن المدرسة"><span class="tile-icon">⌂</span><b>عن المدرسة</b><small>تاريخ إعدادية كربلاء</small></button>
-  </div>
-</section>
-<footer>إعدادية كربلاء <span>•</span> العلم والمعرفة منذ 1930</footer>
+
+<!-- شاشة البداية -->
+<div id="splash">
+  <img src="./assets/school-logo.jpg" alt="شعار إعدادية كربلاء">
+  <h1>إعدادية كربلاء</h1>
+  <p>البوابة الإلكترونية المدرسية</p>
+  <div class="year">تأسست سنة 1930م</div>
+  <div class="loader"></div>
 </div>
+
+<!-- التطبيق -->
+<div class="app">
+
+  <header class="top">
+    <button class="icon-btn" id="menuBtn" aria-label="القائمة">☰</button>
+
+    <div class="brand">
+      <img src="./assets/school-logo.jpg" alt="شعار إعدادية كربلاء">
+      <div>
+        <b>إعدادية كربلاء</b>
+        <small>تأسست سنة 1930م</small>
+      </div>
+    </div>
+
+    <button class="icon-btn bell" aria-label="التبليغات">♧<i></i></button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">البوابة المدرسية</span>
+      <h1>أهلاً بك في<br>إعدادية كربلاء</h1>
+      <p>كل ما تحتاجه في مدرستك، بمكان واحد.</p>
+    </div>
+    <div class="hero-mark">1930</div>
+  </section>
+
+  <section class="today">
+    <div class="section-title">
+      <div>
+        <span class="kicker">نظرة سريعة</span>
+        <h2>جدول اليوم</h2>
+      </div>
+      <span class="date">اليوم الدراسي</span>
+    </div>
+
+    <div class="empty-schedule">
+      <div class="calendar">▦</div>
+      <div>
+        <b>سيظهر جدولك هنا</b>
+        <small>تُضاف الجداول عند تجهيز بيانات الصفوف والشعب.</small>
+      </div>
+      <span class="arrow">←</span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-title">
+      <div>
+        <span class="kicker">خدمات المدرسة</span>
+        <h2>استكشف الأقسام</h2>
+      </div>
+    </div>
+
+    <div class="tiles">
+
+      <button class="tile blue" data-page="الجدول الأسبوعي">
+        <span class="tile-icon">▦</span>
+        <b>الجدول الأسبوعي</b>
+        <small>الحصص وأوقات الدروس</small>
+      </button>
+
+      <button class="tile green" data-page="التواصل مع المدرسين">
+        <span class="tile-icon">✉</span>
+        <b>التواصل مع المدرسين</b>
+        <small>مراسلات خاصة وآمنة</small>
+      </button>
+
+      <button class="tile cream" data-page="التبليغات العلمية">
+        <span class="tile-icon">♢</span>
+        <b>التبليغات العلمية</b>
+        <small>آخر المستجدات الدراسية</small>
+      </button>
+
+      <button class="tile lilac" data-page="التبليغات الإدارية">
+        <span class="tile-icon">▤</span>
+        <b>التبليغات الإدارية</b>
+        <small>إعلانات إدارة المدرسة</small>
+      </button>
+
+      <button class="tile mint" data-page="المكتبة الإلكترونية">
+        <span class="tile-icon">▣</span>
+        <b>المكتبة الإلكترونية</b>
+        <small>الكتب والمواد الدراسية PDF</small>
+      </button>
+
+      <button class="tile slate" data-page="عن المدرسة">
+        <span class="tile-icon">⌂</span>
+        <b>عن المدرسة</b>
+        <small>تاريخ إعدادية كربلاء</small>
+      </button>
+
+    </div>
+  </section>
+
+  <footer>
+    إعدادية كربلاء <span>•</span> العلم والمعرفة منذ 1930
+  </footer>
+
+</div>
+
+<!-- القائمة الجانبية -->
 <div class="shade" id="shade"></div>
+
 <aside class="drawer" id="drawer">
-  <div class="drawer-head"><img src="assets/school-logo.jpg" alt=""><div><b>إعدادية كربلاء</b><small>تأسست سنة 1930م</small></div><button id="closeBtn">×</button></div>
+
+  <div class="drawer-head">
+    <img src="./assets/school-logo.jpg" alt="شعار المدرسة">
+
+    <div>
+      <b>إعدادية كربلاء</b>
+      <small>تأسست سنة 1930م</small>
+    </div>
+
+    <button id="closeBtn" aria-label="إغلاق القائمة">×</button>
+  </div>
+
   <div class="drawer-label">القائمة الرئيسية</div>
+
   <button class="nav-item" data-page="الرئيسية">⌂ <span>الرئيسية</span></button>
   <button class="nav-item" data-page="معلومات الطالب">▤ <span>معلومات الطالب</span></button>
   <button class="nav-item" data-page="الجدول اليومي">▦ <span>الجدول اليومي</span></button>
@@ -49,8 +232,23 @@
   <button class="nav-item" data-page="التبليغات الإدارية">▤ <span>التبليغات الإدارية</span></button>
   <button class="nav-item" data-page="المكتبة الإلكترونية">▣ <span>المكتبة الإلكترونية</span></button>
   <button class="nav-item" data-page="عن المدرسة">ⓘ <span>عن المدرسة</span></button>
+
 </aside>
-<div class="toast" id="toast">هذه واجهة تجريبية؛ ستُفعّل الوظائف بعد بناء النظام.</div>
-<script src="app.js"></script>
+
+<div class="toast" id="toast">
+  هذه واجهة تجريبية؛ ستُفعّل الوظائف بعد بناء النظام.
+</div>
+
+<script src="./app.js"></script>
+
+<script>
+  window.addEventListener("load", function () {
+    setTimeout(function () {
+      const splash = document.getElementById("splash");
+      if (splash) splash.classList.add("hide");
+    }, 1800);
+  });
+</script>
+
 </body>
 </html>
