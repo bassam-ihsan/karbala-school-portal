@@ -1,22 +1,17 @@
 
 "use strict";
 
-/* ==========================================
-   KARBALA SCHOOL PORTAL
-   Application Navigation Controller
-   ========================================== */
-
 (() => {
-  const app = document.getElementById("app");
+  const body = document.body;
   const drawer = document.getElementById("drawer");
   const shade = document.getElementById("shade");
   const menuBtn = document.getElementById("menuBtn");
   const closeBtn = document.getElementById("closeBtn");
-  const notificationBtn = document.getElementById("notificationBtn");
   const toast = document.getElementById("toast");
 
+  const home = document.getElementById("homePage");
+
   const pages = {
-    home: "homePage",
     daily: "dailyPage",
     weekly: "weeklyPage",
     messages: "messagesPage",
@@ -27,8 +22,7 @@
     about: "aboutPage"
   };
 
-  const pageTitles = {
-    home: "الرئيسية",
+  const titles = {
     daily: "الجدول اليومي",
     weekly: "الجدول الأسبوعي",
     messages: "التواصل مع المدرسين",
@@ -40,9 +34,7 @@
   };
 
   let currentPage = "home";
-  let toastTimer = null;
-
-  /* ---------- Notifications ---------- */
+  let toastTimer;
 
   function showToast(message) {
     if (!toast) return;
@@ -51,40 +43,55 @@
     toast.classList.add("show");
 
     clearTimeout(toastTimer);
-
     toastTimer = setTimeout(() => {
       toast.classList.remove("show");
-    }, 2600);
+    }, 2500);
   }
 
-  /* ---------- Navigation ---------- */
+  function closeDrawer() {
+    body.classList.remove("open");
+    drawer?.setAttribute("aria-hidden", "true");
+    shade?.setAttribute("aria-hidden", "true");
+    body.style.overflow = "";
+  }
 
-  function navigateTo(pageName) {
-    if (!pages[pageName]) {
-      showToast("القسم المطلوب غير متوفر حالياً");
-      return;
+  function openDrawer() {
+    body.classList.add("open");
+    drawer?.setAttribute("aria-hidden", "false");
+    shade?.setAttribute("aria-hidden", "false");
+    body.style.overflow = "hidden";
+  }
+
+  function renderPage(page, updateHistory = true) {
+    const isHome = page === "home";
+
+    if (!isHome && !pages[page]) {
+      page = "home";
     }
 
-    Object.values(pages).forEach(id => {
-      const page = document.getElementById(id);
-      if (page) page.classList.remove("active");
+    // إخفاء الصفحة الرئيسية بالكامل عند فتح أي قسم
+    if (home) {
+      home.style.display = page === "home" ? "block" : "none";
+    }
+
+    // إظهار صفحة واحدة فقط
+    Object.entries(pages).forEach(([key, id]) => {
+      const element = document.getElementById(id);
+
+      if (!element) return;
+
+      element.classList.toggle("active", key === page);
+      element.setAttribute(
+        "aria-hidden",
+        key === page ? "false" : "true"
+      );
     });
 
-    const target = document.getElementById(pages[pageName]);
+    currentPage = page;
 
-    if (!target) {
-      showToast("تعذر تحميل القسم");
-      return;
-    }
-
-    if (pageName !== "home") {
-      target.classList.add("active");
-    }
-
-    currentPage = pageName;
-
-    document.title =
-      pageTitles[pageName] + " | إعدادية كربلاء";
+    document.title = page === "home"
+      ? "إعدادية كربلاء | البوابة الإلكترونية"
+      : `${titles[page]} | إعدادية كربلاء`;
 
     closeDrawer();
 
@@ -93,109 +100,60 @@
       behavior: "smooth"
     });
 
-    document.querySelectorAll("[data-page]").forEach(button => {
-      const isActive = button.dataset.page === pageName;
-      button.setAttribute(
-        "aria-current",
-        isActive ? "page" : "false"
-      );
-    });
+    if (updateHistory) {
+      const newUrl = page === "home"
+        ? location.pathname
+        : `#${page}`;
 
-    if (window.location.hash !== "#" + pageName) {
-      history.replaceState(
-        { page: pageName },
-        "",
-        pageName === "home" ? location.pathname : "#" + pageName
-      );
+      history.pushState({ page }, "", newUrl);
     }
   }
 
-  /* ---------- Drawer ---------- */
-
-  function openDrawer() {
-    if (!app || !drawer) return;
-
-    app.classList.add("open");
-    drawer.setAttribute("aria-hidden", "false");
-
-    if (shade) shade.setAttribute("aria-hidden", "false");
-
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeDrawer() {
-    if (!app || !drawer) return;
-
-    app.classList.remove("open");
-    drawer.setAttribute("aria-hidden", "true");
-
-    if (shade) shade.setAttribute("aria-hidden", "true");
-
-    document.body.style.overflow = "";
-  }
-
-  menuBtn?.addEventListener("click", openDrawer);
-  closeBtn?.addEventListener("click", closeDrawer);
-  shade?.addEventListener("click", closeDrawer);
-
-  /* ---------- All Page Buttons ---------- */
-
+  // التنقل بين الأقسام
   document.addEventListener("click", event => {
     const button = event.target.closest("[data-page]");
 
     if (!button) return;
 
-    const pageName = button.dataset.page;
+    const page = button.dataset.page;
 
-    if (pageName) {
-      navigateTo(pageName);
+    if (page === "home" || pages[page]) {
+      renderPage(page);
     }
   });
 
-  /* ---------- Keyboard Support ---------- */
+  // القائمة الجانبية
+  menuBtn?.addEventListener("click", openDrawer);
+  closeBtn?.addEventListener("click", closeDrawer);
+  shade?.addEventListener("click", closeDrawer);
 
+  // إغلاق القائمة بزر Escape
   document.addEventListener("keydown", event => {
-    if (event.key === "Escape") {
-      closeDrawer();
-    }
+    if (event.key === "Escape") closeDrawer();
   });
 
-  /* ---------- Notification Button ---------- */
+  // الرجوع والتقدم في المتصفح
+  window.addEventListener("popstate", event => {
+    const page = event.state?.page ||
+      location.hash.replace("#", "") ||
+      "home";
 
-  notificationBtn?.addEventListener("click", () => {
-    showToast("لا توجد تنبيهات جديدة في هذا النموذج التجريبي");
+    renderPage(pages[page] ? page : "home", false);
   });
 
-  /* ---------- Browser Back / Forward ---------- */
-
-  window.addEventListener("popstate", () => {
-    const requestedPage = location.hash.replace("#", "");
-    navigateTo(pages[requestedPage] ? requestedPage : "home");
-  });
-
-  /* ---------- Initial State ---------- */
-
-  function initializePortal() {
-    Object.values(pages).forEach(id => {
-      const page = document.getElementById(id);
-      if (page) page.classList.remove("active");
+  // التنبيهات
+  document.getElementById("notificationBtn")
+    ?.addEventListener("click", () => {
+      showToast("لا توجد تنبيهات جديدة حالياً");
     });
 
-    const initialPage = location.hash.replace("#", "");
+  // تشغيل التطبيق
+  const firstPage = location.hash.replace("#", "");
 
-    navigateTo(pages[initialPage] ? initialPage : "home");
+  renderPage(
+    pages[firstPage] ? firstPage : "home",
+    false
+  );
 
-    closeDrawer();
-
-    console.info(
-      "Karbala School Portal initialized successfully."
-    );
-  }
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initializePortal);
-  } else {
-    initializePortal();
-  }
+  console.info("Karbala School Portal is ready.");
 })();
-
