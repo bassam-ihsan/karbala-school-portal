@@ -1,3 +1,4 @@
+
 {
   "name": "إعدادية كربلاء",
   "short_name": "إعدادية كربلاء",
@@ -10,9 +11,10 @@
   "theme_color": "#80c9e8",
   "icons": [
     {
-      "src": "assets/school-logo.jpg",
-      "sizes": "any",
-      "type": "image/jpeg"
+      "src": "./assets/school-logo-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
