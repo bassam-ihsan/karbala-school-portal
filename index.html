@@ -5,155 +5,787 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f5f8f6">
-  <meta name="description" content="البوابة الإلكترونية التجريبية لإعدادية كربلاء">
+  <meta name="description" content="البوابة الإلكترونية لإعدادية كربلاء">
   <title>إعدادية كربلاء | البوابة الإلكترونية</title>
+
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/school-logo-icon.png">
   <link rel="stylesheet" href="./style.css">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --primary:#367b61;
-      --primary-dark:#245b46;
-      --blue:#69a9d5;
-      --ink:#20352e;
-      --muted:#82918a;
-      --line:#e8eee9;
-      --surface:#fff;
-      --bg:#f5f8f6;
-      --shadow:0 12px 35px rgba(31,67,49,.055);
-      --radius:22px;
+      --primary: #367b61;
+      --primary-dark: #245b46;
+      --ink: #20352e;
+      --muted: #82918a;
+      --line: #e8eee9;
+      --bg: #f5f8f6;
+      --shadow: 0 12px 35px rgba(31,67,49,.055);
+      --radius: 22px;
     }
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:'Cairo',sans-serif}
-    button,input{font:inherit}
-    button{cursor:pointer}
-    .app{max-width:1180px;margin:auto;padding:18px 22px 45px}
-    .top{height:76px;display:flex;align-items:center;justify-content:space-between;gap:15px}
-    .brand{display:flex;align-items:center;gap:12px}
-    .brand img{width:51px;height:51px;object-fit:contain;background:#fff;border-radius:15px;padding:4px}
-    .brand b{display:block;font-size:16px;font-weight:900}
-    .brand small{display:block;color:var(--muted);font-size:11px}
-    .top-actions{display:flex;gap:9px}
-    .icon-btn{width:43px;height:43px;border:1px solid var(--line);border-radius:14px;background:white;color:var(--primary);font-size:20px}
-    .hero{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:18px;padding:35px 36px;border-radius:28px;background:linear-gradient(115deg,#367b61,#579b7b 65%,#78b5a0);color:white;min-height:205px;box-shadow:0 15px 35px #367b6120}
-    .hero:before,.hero:after{content:"";position:absolute;border:1px solid #ffffff25;border-radius:50%;width:280px;height:280px;left:-80px;top:-120px}
-    .hero:after{width:190px;height:190px;left:65px;top:95px}
-    .hero-copy{position:relative;z-index:1}
-    .eyebrow{font-size:11px;color:#e1f1e8}
-    .hero h1{font-size:clamp(24px,4vw,35px);line-height:1.5;margin:8px 0;font-weight:900}
-    .hero p{font-size:13px;color:#e5f2eb;margin:0}
-    .hero-mark{position:relative;z-index:1;width:112px;height:112px;border:1px solid #ffffff65;border-radius:50%;display:grid;place-items:center;background:#ffffff15;font-size:25px;font-weight:900}
-    .demo-strip{margin-top:14px;padding:10px 14px;border:1px solid #eadfbd;background:#fffaf0;color:#876b31;border-radius:13px;font-size:11px;text-align:center}
-    .section{margin-top:28px}
-    .section-title{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:0 2px 14px}
-    .section-title h2{font-size:19px;margin:2px 0 0;font-weight:900}
-    .kicker{font-size:10px;color:var(--primary);font-weight:800}
-    .muted{color:var(--muted)}
-    .date-pill,.tag{font-size:10px;padding:7px 12px;border-radius:30px;background:#fff;border:1px solid var(--line);color:var(--muted)}
-    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-    .stat{background:white;border:1px solid var(--line);border-radius:19px;padding:17px;box-shadow:var(--shadow)}
-    .stat-icon{width:39px;height:39px;display:grid;place-items:center;border-radius:13px;background:#edf5ef;font-size:19px;margin-bottom:10px}
-    .stat strong{display:block;font-size:24px;font-weight:900}
-    .stat small{font-size:10px;color:var(--muted)}
-    .dashboard-grid{display:grid;grid-template-columns:1.35fr .85fr;gap:15px}
-    .panel{background:white;border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow);min-width:0}
-    .panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
-    .panel-head b{font-size:14px;font-weight:900}
-    .schedule-row{display:grid;grid-template-columns:45px 1fr auto;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f3f0}
-    .schedule-row:last-child{border:0}
-    .period{width:40px;height:40px;border-radius:13px;background:#edf5ef;display:grid;place-items:center;color:var(--primary);font-weight:900;font-size:12px}
-    .schedule-row b{display:block;font-size:12px}
-    .schedule-row small{font-size:10px;color:var(--muted)}
-    .schedule-time{font-size:10px;color:var(--muted)}
-    .notice-item{display:flex;gap:11px;padding:12px 0;border-bottom:1px solid #f0f3f0}
-    .notice-item:last-child{border:0}
-    .notice-icon{width:38px;height:38px;flex-shrink:0;border-radius:12px;background:#f5f1e6;display:grid;place-items:center}
-    .notice-item b{font-size:11px;display:block}
-    .notice-item small{font-size:10px;color:var(--muted)}
-    .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
-    .tile{position:relative;text-align:right;border:1px solid var(--line);border-radius:20px;padding:18px;background:white;min-height:143px;color:var(--ink);box-shadow:var(--shadow);transition:.2s}
-    .tile:hover{transform:translateY(-3px);box-shadow:0 15px 30px #20352e12}
-    .tile-icon{display:grid;place-items:center;width:43px;height:43px;border-radius:14px;margin-bottom:13px;font-size:22px}
-    .tile b{display:block;font-size:13px;font-weight:900}
-    .tile small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
-    .blue .tile-icon{background:#e8f3fb}.green .tile-icon{background:#edf5e8}
-    .cream .tile-icon{background:#f8f1df}.lilac .tile-icon{background:#f1edfa}
-    .mint .tile-icon{background:#e8f5ef}.slate .tile-icon{background:#edf1f3}
-    .quick-link{color:var(--primary);font-size:11px;font-weight:800}
-    .page{display:none;margin-top:25px}
-    .page.active{display:block}
-    .page-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-    .page-heading h1{font-size:23px;margin:0;font-weight:900}
-    .page-heading p{font-size:11px;color:var(--muted);margin:4px 0 0}
-    .back-home{border:1px solid var(--line);background:white;padding:9px 14px;border-radius:12px;color:var(--primary);font-size:11px}
-    .content-card{background:white;border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:13px;box-shadow:var(--shadow)}
-    .content-card h3{font-size:14px;margin:0 0 10px}
-    .content-card p{font-size:12px;line-height:2;color:#65766d}
-    .data-table{width:100%;border-collapse:collapse;font-size:11px}
-    .data-table th,.data-table td{padding:12px 9px;text-align:right;border-bottom:1px solid var(--line)}
-    .data-table th{background:#f6f9f6;color:var(--primary);font-weight:800}
-    .data-table td{color:#52645a}
-    .status{display:inline-block;padding:5px 9px;border-radius:20px;background:#edf5e8;color:#4b805a;font-size:9px}
-    .message{padding:13px;border-radius:15px;background:#f5f8f6;margin:10px 0}
-    .message.mine{background:#eaf4ee;margin-right:35px}
-    .message b{font-size:11px}
-    .message p{font-size:11px;line-height:1.9;margin:5px 0}
-    .message small{font-size:9px;color:var(--muted)}
-    .book-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-    .book{border:1px solid var(--line);border-radius:17px;padding:16px;text-align:center;background:#fff}
-    .book-cover{height:85px;border-radius:12px;background:linear-gradient(145deg,#e8f3ec,#dcece2);display:grid;place-items:center;font-size:32px;margin-bottom:10px}
-    .book b{display:block;font-size:12px}
-    .book small{display:block;color:var(--muted);font-size:10px;margin:4px 0 10px}
-    .profile-head{display:flex;align-items:center;gap:15px;padding:18px;background:#f4f8f5;border-radius:17px}
-    .avatar{width:58px;height:58px;border-radius:18px;background:#dcece2;color:var(--primary);display:grid;place-items:center;font-size:25px}
-    .profile-head b{display:block;font-size:15px}
-    .profile-head small{font-size:10px;color:var(--muted)}
-    .profile-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}
-    .profile-field{padding:13px;background:#f7f9f7;border-radius:13px}
-    .profile-field small{display:block;font-size:9px;color:var(--muted)}
-    .profile-field b{font-size:12px}
-    .drawer{position:fixed;z-index:1001;right:0;top:0;height:100dvh;width:min(340px,88vw);background:white;padding:20px;transform:translateX(110%);transition:.25s;overflow:auto;box-shadow:-10px 0 40px #0001}
-    .open .drawer{transform:translateX(0)}
-    .shade{position:fixed;z-index:1000;inset:0;background:#10251c88;opacity:0;visibility:hidden;transition:.2s}
-    .open .shade{opacity:1;visibility:visible}
-    .drawer-head{display:flex;align-items:center;gap:11px;padding:10px 0 20px;border-bottom:1px solid var(--line)}
-    .drawer-head img{width:48px;height:48px;object-fit:contain}
-    .drawer-head b{display:block;font-size:14px}
-    .drawer-head small{color:var(--muted);font-size:10px}
-    .drawer-head button{margin-right:auto;border:0;background:#f1f4f1;border-radius:50%;width:34px;height:34px;font-size:21px}
-    .drawer-label{font-size:10px;color:var(--muted);margin:20px 5px 8px}
-    .nav-item{display:flex;align-items:center;gap:12px;width:100%;padding:13px 10px;border:0;border-radius:12px;background:white;text-align:right;color:#40564a;font-size:12px}
-    .nav-item:hover{background:#f1f7f2}
-    .toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#203d30;color:white;padding:11px 17px;border-radius:13px;font-size:11px;transition:.2s;z-index:2000}
-    .toast.show{opacity:1;transform:translate(-50%,0)}
-    footer{text-align:center;color:#99a69e;font-size:10px;margin-top:35px;padding:15px}
-    #schoolSplash{position:fixed;inset:0;z-index:3000;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:.5s}
-    #schoolSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
-    #schoolSplash img{width:135px;height:135px;object-fit:contain}
-    #schoolSplash h2{font-size:22px;color:var(--primary-dark);margin:0}
-    #schoolSplash p{font-size:11px;color:var(--muted);margin:0}
-    #schoolSplash .credit{font-size:10px;color:#a0aaa4;margin-top:5px}
-    .loader{width:27px;height:27px;border:3px solid #e7efe9;border-top-color:var(--primary);border-radius:50%;animation:spin .8s linear infinite;margin-top:10px}
-    @keyframes spin{to{transform:rotate(360deg)}}
-    @media(max-width:750px){
-      .app{padding:12px 14px 35px}.hero{padding:25px 21px;min-height:175px}.hero-mark{width:78px;height:78px;font-size:19px}
-      .stats{grid-template-columns:repeat(2,1fr)}.dashboard-grid{grid-template-columns:1fr}
-      .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:130px;padding:14px}
-      .book-grid{grid-template-columns:repeat(2,1fr)}
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Cairo', sans-serif;
     }
-    @media(max-width:390px){
-      .brand b{font-size:13px}.brand img{width:43px;height:43px}
-      .hero-mark{display:none}.hero h1{font-size:24px}
-      .page-heading h1{font-size:19px}.data-table{font-size:9px}
+
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+
+    .app {
+      max-width: 1180px;
+      margin: auto;
+      padding: 18px 22px 45px;
+    }
+
+    .top {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      width: 51px;
+      height: 51px;
+      object-fit: contain;
+      background: #fff;
+      border-radius: 15px;
+      padding: 4px;
+    }
+
+    .brand b {
+      display: block;
+      font-size: 16px;
+      font-weight: 900;
+    }
+
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .icon-btn {
+      width: 43px;
+      height: 43px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: white;
+      color: var(--primary);
+      font-size: 20px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 18px;
+      padding: 35px 36px;
+      border-radius: 28px;
+      background: linear-gradient(115deg,#367b61,#579b7b 65%,#78b5a0);
+      color: white;
+      min-height: 205px;
+      box-shadow: 0 15px 35px #367b6120;
+    }
+
+    .hero-copy { position: relative; z-index: 1; }
+    .eyebrow { font-size: 11px; color: #e1f1e8; }
+
+    .hero h1 {
+      font-size: clamp(24px,4vw,35px);
+      line-height: 1.5;
+      margin: 8px 0;
+      font-weight: 900;
+    }
+
+    .hero p {
+      font-size: 13px;
+      color: #e5f2eb;
+      margin: 0;
+    }
+
+    .hero-mark {
+      position: relative;
+      z-index: 1;
+      width: 112px;
+      height: 112px;
+      border: 1px solid #ffffff65;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #ffffff15;
+      font-size: 25px;
+      font-weight: 900;
+    }
+
+    .demo-strip {
+      margin-top: 14px;
+      padding: 10px 14px;
+      border: 1px solid #eadfbd;
+      background: #fffaf0;
+      color: #876b31;
+      border-radius: 13px;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .section { margin-top: 28px; }
+
+    .section-title {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 10px;
+      margin: 0 2px 14px;
+    }
+
+    .section-title h2 {
+      font-size: 19px;
+      margin: 2px 0 0;
+      font-weight: 900;
+    }
+
+    .kicker {
+      font-size: 10px;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .muted { color: var(--muted); }
+
+    .date-pill, .tag {
+      font-size: 10px;
+      padding: 7px 12px;
+      border-radius: 30px;
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4,1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 19px;
+      padding: 17px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-icon {
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: #edf5ef;
+      font-size: 19px;
+      margin-bottom: 10px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      font-weight: 900;
+    }
+
+    .stat small {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .85fr;
+      gap: 15px;
+    }
+
+    .panel {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 19px;
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      gap: 8px;
+    }
+
+    .panel-head b {
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .schedule-row {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f3f0;
+    }
+
+    .schedule-row:last-child { border: 0; }
+
+    .period {
+      width: 39px;
+      height: 39px;
+      border-radius: 13px;
+      background: #edf5ef;
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    .schedule-row b {
+      display: block;
+      font-size: 12px;
+    }
+
+    .schedule-row small {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .schedule-time {
+      font-size: 10px;
+      color: var(--primary-dark);
+      font-weight: 800;
+      direction: ltr;
+      white-space: nowrap;
+    }
+
+    .break-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 7px;
+      padding: 7px;
+      margin: 3px 0;
+      border-radius: 9px;
+      background: #f7f8f4;
+      color: #8c8058;
+      font-size: 9px;
+    }
+
+    .notice-item {
+      display: flex;
+      gap: 11px;
+      padding: 12px 0;
+      border-bottom: 1px solid #f0f3f0;
+    }
+
+    .notice-item:last-child { border: 0; }
+
+    .notice-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 12px;
+      background: #f5f1e6;
+      display: grid;
+      place-items: center;
+    }
+
+    .notice-item b {
+      font-size: 11px;
+      display: block;
+    }
+
+    .notice-item small {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(3,minmax(0,1fr));
+      gap: 13px;
+    }
+
+    .tile {
+      position: relative;
+      text-align: right;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      background: white;
+      min-height: 143px;
+      color: var(--ink);
+      box-shadow: var(--shadow);
+      transition: .2s;
+    }
+
+    .tile:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px #20352e12;
+    }
+
+    .tile-icon {
+      display: grid;
+      place-items: center;
+      width: 43px;
+      height: 43px;
+      border-radius: 14px;
+      margin-bottom: 13px;
+      font-size: 22px;
+    }
+
+    .tile b {
+      display: block;
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .tile small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin-top: 4px;
+    }
+
+    .blue .tile-icon { background: #e8f3fb; }
+    .green .tile-icon { background: #edf5e8; }
+    .cream .tile-icon { background: #f8f1df; }
+    .lilac .tile-icon { background: #f1edfa; }
+    .mint .tile-icon { background: #e8f5ef; }
+    .slate .tile-icon { background: #edf1f3; }
+
+    .page {
+      display: none;
+      margin-top: 25px;
+    }
+
+    .page.active { display: block; }
+
+    .page-heading {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .page-heading h1 {
+      font-size: 23px;
+      margin: 0;
+      font-weight: 900;
+    }
+
+    .page-heading p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 4px 0 0;
+    }
+
+    .back-home {
+      border: 1px solid var(--line);
+      background: white;
+      padding: 9px 14px;
+      border-radius: 12px;
+      color: var(--primary);
+      font-size: 11px;
+    }
+
+    .content-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 18px;
+      margin-bottom: 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .content-card h3 {
+      font-size: 14px;
+      margin: 0 0 10px;
+    }
+
+    .content-card p {
+      font-size: 12px;
+      line-height: 2;
+      color: #65766d;
+    }
+
+    .table-wrap { overflow-x: auto; }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      min-width: 480px;
+    }
+
+    .data-table th, .data-table td {
+      padding: 12px 9px;
+      text-align: right;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .data-table th {
+      background: #f6f9f6;
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .data-table td { color: #52645a; }
+
+    .data-table .break-cell {
+      text-align: center;
+      color: #8c8058;
+      background: #fbfaf5;
+      font-size: 10px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      background: #edf5e8;
+      color: #4b805a;
+      font-size: 9px;
+    }
+
+    .message {
+      padding: 13px;
+      border-radius: 15px;
+      background: #f5f8f6;
+      margin: 10px 0;
+    }
+
+    .message.mine {
+      background: #eaf4ee;
+      margin-right: 35px;
+    }
+
+    .message b { font-size: 11px; }
+
+    .message p {
+      font-size: 11px;
+      line-height: 1.9;
+      margin: 5px 0;
+    }
+
+    .message small {
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(3,1fr);
+      gap: 12px;
+    }
+
+    .book {
+      border: 1px solid var(--line);
+      border-radius: 17px;
+      padding: 16px;
+      text-align: center;
+      background: #fff;
+    }
+
+    .book-cover {
+      height: 85px;
+      border-radius: 12px;
+      background: linear-gradient(145deg,#e8f3ec,#dcece2);
+      display: grid;
+      place-items: center;
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    .book b {
+      display: block;
+      font-size: 12px;
+    }
+
+    .book small {
+      display: block;
+      color: var(--muted);
+      font-size: 10px;
+      margin: 4px 0 10px;
+    }
+
+    .profile-head {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 18px;
+      background: #f4f8f5;
+      border-radius: 17px;
+    }
+
+    .avatar {
+      width: 58px;
+      height: 58px;
+      border-radius: 18px;
+      background: #dcece2;
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+      font-size: 25px;
+    }
+
+    .profile-head b {
+      display: block;
+      font-size: 15px;
+    }
+
+    .profile-head small {
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2,1fr);
+      gap: 10px;
+      margin-top: 15px;
+    }
+
+    .profile-field {
+      padding: 13px;
+      background: #f7f9f7;
+      border-radius: 13px;
+    }
+
+    .profile-field small {
+      display: block;
+      font-size: 9px;
+      color: var(--muted);
+    }
+
+    .profile-field b { font-size: 12px; }
+
+    .drawer {
+      position: fixed;
+      z-index: 1001;
+      right: 0;
+      top: 0;
+      height: 100dvh;
+      width: min(340px,88vw);
+      background: white;
+      padding: 20px;
+      transform: translateX(110%);
+      transition: .25s;
+      overflow: auto;
+      box-shadow: -10px 0 40px #0001;
+    }
+
+    .open .drawer { transform: translateX(0); }
+
+    .shade {
+      position: fixed;
+      z-index: 1000;
+      inset: 0;
+      background: #10251c88;
+      opacity: 0;
+      visibility: hidden;
+      transition: .2s;
+    }
+
+    .open .shade {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 0 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .drawer-head img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+    }
+
+    .drawer-head b {
+      display: block;
+      font-size: 14px;
+    }
+
+    .drawer-head small {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .drawer-head button {
+      margin-right: auto;
+      border: 0;
+      background: #f1f4f1;
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      font-size: 21px;
+    }
+
+    .drawer-label {
+      font-size: 10px;
+      color: var(--muted);
+      margin: 20px 5px 8px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 10px;
+      border: 0;
+      border-radius: 12px;
+      background: white;
+      text-align: right;
+      color: #40564a;
+      font-size: 12px;
+    }
+
+    .nav-item:hover { background: #f1f7f2; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translate(-50%,20px);
+      opacity: 0;
+      pointer-events: none;
+      background: #203d30;
+      color: white;
+      padding: 11px 17px;
+      border-radius: 13px;
+      font-size: 11px;
+      transition: .2s;
+      z-index: 2000;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%,0);
+    }
+
+    footer {
+      text-align: center;
+      color: #99a69e;
+      font-size: 10px;
+      margin-top: 35px;
+      padding: 15px;
+    }
+
+    #schoolSplash {
+      position: fixed;
+      inset: 0;
+      z-index: 3000;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      transition: .5s;
+    }
+
+    #schoolSplash.hide {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #schoolSplash img {
+      width: 135px;
+      height: 135px;
+      object-fit: contain;
+    }
+
+    #schoolSplash h2 {
+      font-size: 22px;
+      color: var(--primary-dark);
+      margin: 0;
+    }
+
+    #schoolSplash p {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    #schoolSplash .credit {
+      font-size: 10px;
+      color: #a0aaa4;
+      margin-top: 5px;
+    }
+
+    .loader {
+      width: 27px;
+      height: 27px;
+      border: 3px solid #e7efe9;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      animation: spin .8s linear infinite;
+      margin-top: 10px;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @media(max-width:750px) {
+      .app { padding: 12px 14px 35px; }
+      .hero { padding: 25px 21px; min-height: 175px; }
+      .hero-mark { width: 78px; height: 78px; font-size: 19px; }
+      .stats { grid-template-columns: repeat(2,1fr); }
+      .dashboard-grid { grid-template-columns: 1fr; }
+      .tiles { grid-template-columns: repeat(2,minmax(0,1fr)); }
+      .tile { min-height: 130px; padding: 14px; }
+      .book-grid { grid-template-columns: repeat(2,1fr); }
+    }
+
+    @media(max-width:390px) {
+      .brand b { font-size: 13px; }
+      .brand img { width: 43px; height: 43px; }
+      .hero-mark { display: none; }
+      .hero h1 { font-size: 24px; }
+      .page-heading h1 { font-size: 19px; }
     }
   </style>
 </head>
 
 <body>
+
 <div id="schoolSplash">
   <img src="./assets/school-logo-icon.png" alt="شعار إعدادية كربلاء">
   <h2>إعدادية كربلاء</h2>
@@ -163,19 +795,26 @@
 </div>
 
 <div class="app" id="app">
+
   <header class="top">
     <button class="icon-btn" id="menuBtn" aria-label="فتح القائمة">☰</button>
+
     <div class="brand">
       <img src="./assets/school-logo-icon.png" alt="شعار المدرسة">
-      <div><b>إعدادية كربلاء</b><small>البوابة الإلكترونية المدرسية</small></div>
+      <div>
+        <b>إعدادية كربلاء</b>
+        <small>البوابة الإلكترونية المدرسية</small>
+      </div>
     </div>
-    <div class="top-actions">
-      <button class="icon-btn" id="notificationBtn" aria-label="التنبيهات">♧</button>
-    </div>
+
+    <button class="icon-btn" id="notificationBtn" aria-label="التنبيهات">♧</button>
   </header>
 
   <main>
+
+    <!-- الصفحة الرئيسية -->
     <div id="homePage">
+
       <section class="hero">
         <div class="hero-copy">
           <span class="eyebrow">البوابة الإلكترونية | الإصدار التجريبي</span>
@@ -185,170 +824,592 @@
         <div class="hero-mark">1930</div>
       </section>
 
-      <div class="demo-strip">تنويه: هذه نسخة تجريبية للعرض على إدارة المدرسة، وجميع الأسماء والبيانات والأرقام افتراضية.</div>
+      <div class="demo-strip">
+        تنويه: هذه نسخة تجريبية للعرض على إدارة المدرسة، وجميع الأسماء والبيانات والأرقام افتراضية ما لم تُعتمد رسمياً.
+      </div>
 
       <section class="section">
         <div class="section-title">
-          <div><span class="kicker">ملخص البوابة</span><h2>نظرة عامة</h2></div>
+          <div>
+            <span class="kicker">ملخص البوابة</span>
+            <h2>نظرة عامة</h2>
+          </div>
           <span class="date-pill">بيانات تجريبية</span>
         </div>
+
         <div class="stats">
-          <div class="stat"><div class="stat-icon">🎓</div><strong>420</strong><small>طالباً — رقم افتراضي</small></div>
-          <div class="stat"><div class="stat-icon">👨‍🏫</div><strong>32</strong><small>معلماً ومدرساً — افتراضي</small></div>
-          <div class="stat"><div class="stat-icon">📚</div><strong>18</strong><small>مادة تعليمية تجريبية</small></div>
-          <div class="stat"><div class="stat-icon">📢</div><strong>06</strong><small>تبليغات نموذجية</small></div>
+          <div class="stat">
+            <div class="stat-icon">🎓</div>
+            <strong>420</strong>
+            <small>طالباً — رقم افتراضي</small>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">👨‍🏫</div>
+            <strong>32</strong>
+            <small>معلماً ومدرساً — افتراضي</small>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">📚</div>
+            <strong>18</strong>
+            <small>مادة تعليمية تجريبية</small>
+          </div>
+          <div class="stat">
+            <div class="stat-icon">📢</div>
+            <strong>06</strong>
+            <small>تبليغات نموذجية</small>
+          </div>
         </div>
       </section>
 
       <section class="section dashboard-grid">
-       <div class="schedule-row">
-  <div class="period">01</div>
-  <div><b>اللغة العربية</b><small>الأستاذ لؤي الكعبي</small></div>
-  <span class="schedule-time">08:00 – 08:45</span>
-</div>
-<div class="schedule-row">
-  <div class="period">02</div>
-  <div><b>اللغة الإنكليزية</b><small>الأستاذ مصطفى هاني</small></div>
-  <span class="schedule-time">08:50 – 09:35</span>
-</div>
-<div class="schedule-row">
-  <div class="period">03</div>
-  <div><b>الكيمياء</b><small>الأستاذ عباس المسلماني</small></div>
-  <span class="schedule-time">09:40 – 10:25</span>
-</div>
-<div class="schedule-row">
-  <div class="period">04</div>
-  <div><b>الأحياء</b><small>الأستاذ هاني عطية</small></div>
-  <span class="schedule-time">10:30 – 11:15</span>
-</div>
-<div class="schedule-row">
-  <div class="period">05</div>
-  <div><b>الفيزياء</b><small>الأستاذ عدنان الحميداوي</small></div>
-  <span class="schedule-time">11:20 – 12:05</span>
-</div>
 
         <div class="panel">
-          <div class="panel-head"><b>📌 آخر التبليغات</b><span class="tag">تجريبية</span></div>
-          <div class="notice-item"><div class="notice-icon">📝</div><div><b>تنبيه امتحاني</b><small>مراجعة موضوع الفصل الأول في الفيزياء.</small></div></div>
-          <div class="notice-item"><div class="notice-icon">📖</div><div><b>واجب الرياضيات</b><small>حل تمارين نهاية الموضوع.</small></div></div>
-          <div class="notice-item"><div class="notice-icon">🏫</div><div><b>إعلان إداري</b><small>يرجى الالتزام بالزي المدرسي.</small></div></div>
+          <div class="panel-head">
+            <b>📅 جدول الدروس</b>
+            <span class="tag">السادس العلمي / أ</span>
+          </div>
+
+          <div class="schedule-row">
+            <div class="period">01</div>
+            <div>
+              <b>اللغة العربية</b>
+              <small>الأستاذ لؤي الكعبي</small>
+            </div>
+            <span class="schedule-time">08:00 – 08:45</span>
+          </div>
+
+          <div class="break-row">☕ استراحة — 5 دقائق</div>
+
+          <div class="schedule-row">
+            <div class="period">02</div>
+            <div>
+              <b>اللغة الإنكليزية</b>
+              <small>الأستاذ مصطفى هاني</small>
+            </div>
+            <span class="schedule-time">08:50 – 09:35</span>
+          </div>
+
+          <div class="break-row">☕ استراحة — 5 دقائق</div>
+
+          <div class="schedule-row">
+            <div class="period">03</div>
+            <div>
+              <b>الكيمياء</b>
+              <small>الأستاذ عباس المسلماني</small>
+            </div>
+            <span class="schedule-time">09:40 – 10:25</span>
+          </div>
+
+          <div class="break-row">☕ استراحة — 5 دقائق</div>
+
+          <div class="schedule-row">
+            <div class="period">04</div>
+            <div>
+              <b>الأحياء</b>
+              <small>الأستاذ هاني عطية</small>
+            </div>
+            <span class="schedule-time">10:30 – 11:15</span>
+          </div>
+
+          <div class="break-row">☕ استراحة — 5 دقائق</div>
+
+          <div class="schedule-row">
+            <div class="period">05</div>
+            <div>
+              <b>الفيزياء</b>
+              <small>الأستاذ عدنان الحميداوي</small>
+            </div>
+            <span class="schedule-time">11:20 – 12:05</span>
+          </div>
         </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <b>📌 آخر التبليغات</b>
+            <span class="tag">تجريبية</span>
+          </div>
+
+          <div class="notice-item">
+            <div class="notice-icon">📝</div>
+            <div>
+              <b>تنبيه امتحاني</b>
+              <small>مراجعة موضوع الفصل الأول في الفيزياء.</small>
+            </div>
+          </div>
+
+          <div class="notice-item">
+            <div class="notice-icon">📖</div>
+            <div>
+              <b>واجب الرياضيات</b>
+              <small>حل تمارين نهاية الموضوع.</small>
+            </div>
+          </div>
+
+          <div class="notice-item">
+            <div class="notice-icon">🏫</div>
+            <div>
+              <b>إعلان إداري</b>
+              <small>يرجى الالتزام بالزي المدرسي.</small>
+            </div>
+          </div>
+        </div>
+
       </section>
 
       <section class="section">
-        <div class="section-title"><div><span class="kicker">الخدمات الرقمية</span><h2>أقسام البوابة</h2></div></div>
+        <div class="section-title">
+          <div>
+            <span class="kicker">الخدمات الرقمية</span>
+            <h2>أقسام البوابة</h2>
+          </div>
+        </div>
+
         <div class="tiles">
-          <button class="tile blue" data-page="daily"><span class="tile-icon">📅</span><b>الجدول اليومي</b><small>عرض حصص اليوم وأوقاتها</small></button>
-          <button class="tile green" data-page="weekly"><span class="tile-icon">🗓️</span><b>الجدول الأسبوعي</b><small>تنظيم الدروس خلال الأسبوع</small></button>
-          <button class="tile lilac" data-page="messages"><span class="tile-icon">💬</span><b>التواصل مع المدرسين</b><small>نموذج محادثات تعليمية</small></button>
-          <button class="tile cream" data-page="scientific"><span class="tile-icon">🎓</span><b>التبليغات العلمية</b><small>الواجبات والامتحانات</small></button>
-          <button class="tile slate" data-page="admin"><span class="tile-icon">📢</span><b>التبليغات الإدارية</b><small>إعلانات إدارة المدرسة</small></button>
-          <button class="tile mint" data-page="library"><span class="tile-icon">📚</span><b>المكتبة الإلكترونية</b><small>كتب وملخصات تعليمية</small></button>
-          <button class="tile blue" data-page="student"><span class="tile-icon">👤</span><b>ملف الطالب</b><small>الدرجات والحضور — نموذج</small></button>
-          <button class="tile green" data-page="about"><span class="tile-icon">🏛️</span><b>عن المدرسة</b><small>تاريخ إعدادية كربلاء</small></button>
+          <button class="tile blue" data-page="daily">
+            <span class="tile-icon">📅</span>
+            <b>الجدول اليومي</b>
+            <small>عرض حصص اليوم وأوقاتها</small>
+          </button>
+
+          <button class="tile green" data-page="weekly">
+            <span class="tile-icon">🗓️</span>
+            <b>الجدول الأسبوعي</b>
+            <small>تنظيم الدروس خلال الأسبوع</small>
+          </button>
+
+          <button class="tile lilac" data-page="messages">
+            <span class="tile-icon">💬</span>
+            <b>التواصل مع المدرسين</b>
+            <small>نموذج محادثات تعليمية</small>
+          </button>
+
+          <button class="tile cream" data-page="scientific">
+            <span class="tile-icon">🎓</span>
+            <b>التبليغات العلمية</b>
+            <small>الواجبات والامتحانات</small>
+          </button>
+
+          <button class="tile slate" data-page="admin">
+            <span class="tile-icon">📢</span>
+            <b>التبليغات الإدارية</b>
+            <small>إعلانات إدارة المدرسة</small>
+          </button>
+
+          <button class="tile mint" data-page="library">
+            <span class="tile-icon">📚</span>
+            <b>المكتبة الإلكترونية</b>
+            <small>كتب وملخصات تعليمية</small>
+          </button>
+
+          <button class="tile blue" data-page="student">
+            <span class="tile-icon">👤</span>
+            <b>ملف الطالب</b>
+            <small>الدرجات والحضور — نموذج</small>
+          </button>
+
+          <button class="tile green" data-page="about">
+            <span class="tile-icon">🏛️</span>
+            <b>عن المدرسة</b>
+            <small>تاريخ إعدادية كربلاء</small>
+          </button>
         </div>
       </section>
+
     </div>
 
+    <!-- الجدول اليومي -->
     <section class="page" id="dailyPage">
-      <div class="page-heading"><div><h1>الجدول اليومي</h1><p>نموذج توضيحي لحصص أحد الصفوف</p></div><button class="back-home" data-page="home">الرئيسية ←</button></div>
-      <div class="content-card"><h3>السادس العلمي — الشعبة أ</h3><table class="data-table"><thead><tr><th>الحصة</th><th>المادة</th><th>المدرس</th><th>الوقت</th></tr></thead><tbody>
-        <tr><td>الأولى</td><td>الرياضيات</td><td>أحمد</td><td>08:00</td></tr>
-        <tr><td>الثانية</td><td>الفيزياء</td><td>محمد</td><td>08:45</td></tr>
-        <tr><td>الثالثة</td><td>العربية</td><td>علي</td><td>09:30</td></tr>
-        <tr><td>الرابعة</td><td>الكيمياء</td><td>حسن</td><td>10:30</td></tr>
-        <tr><td>الخامسة</td><td>الإنكليزية</td><td>عمر</td><td>11:15</td></tr>
-      </tbody></table></div>
-    </section>
 
-    <section class="page" id="weeklyPage">
-      <div class="page-heading"><div><h1>الجدول الأسبوعي</h1><p>خطة دراسية افتراضية قابلة للتعديل بعد اعتماد المدرسة</p></div><button class="back-home" data-page="home">الرئيسية ←</button></div>
-      <div class="content-card"><h3>السادس العلمي — الشعبة أ</h3><table class="data-table"><thead><tr><th>اليوم</th><th>الأولى</th><th>الثانية</th><th>الثالثة</th><th>الرابعة</th></tr></thead><tbody>
-        <tr><td>الأحد</td><td>رياضيات</td><td>فيزياء</td><td>عربي</td><td>كيمياء</td></tr>
-        <tr><td>الاثنين</td><td>أحياء</td><td>رياضيات</td><td>إنكليزي</td><td>فيزياء</td></tr>
-        <tr><td>الثلاثاء</td><td>كيمياء</td><td>عربي</td><td>أحياء</td><td>رياضيات</td></tr>
-        <tr><td>الأربعاء</td><td>فيزياء</td><td>إنكليزي</td><td>كيمياء</td><td>عربي</td></tr>
-        <tr><td>الخميس</td><td>رياضيات</td><td>أحياء</td><td>فيزياء</td><td>إنكليزي</td></tr>
-      </tbody></table></div>
-    </section>
-
-    <section class="page" id="messagesPage">
-      <div class="page-heading"><div><h1>التواصل مع المدرسين</h1><p>عرض تجريبي لشكل المحادثات التعليمية</p></div><button class="back-home" data-page="home">الرئيسية ←</button></div>
-      <div class="content-card"><h3>💬 محادثة نموذجية — مدرس الفيزياء</h3>
-        <div class="message"><b>الطالب — حساب افتراضي</b><p>السلام عليكم أستاذ، هل يشمل الامتحان مسائل الفصل الأول؟</p><small>09:15 صباحاً</small></div>
-        <div class="message mine"><b>الأستاذ — حساب افتراضي</b><p>وعليكم السلام. نعم، المراجعة تشمل القوانين والمسائل المحددة في المنهج.</p><small>09:22 صباحاً</small></div>
-        <div class="message"><b>الطالب — حساب افتراضي</b><p>شكراً أستاذ.</p><small>09:25 صباحاً</small></div>
+      <div class="page-heading">
+        <div>
+          <h1>الجدول اليومي</h1>
+          <p>السادس العلمي — الشعبة أ</p>
+        </div>
+        <button class="back-home" data-page="home">الرئيسية ←</button>
       </div>
-      <div class="demo-strip">المحادثات هنا أمثلة شكلية فقط. لا يتم إرسال رسائل حقيقية في هذه النسخة.</div>
-    </section>
 
-    <section class="page" id="scientificPage">
-      <div class="page-heading"><div><h1>التبليغات العلمية</h1><p>الواجبات والمراجعات والتنبيهات الدراسية</p></div><button class="back-home" data-page="home">الرئيسية ←</button></div>
-      <div class="content-card"><span class="tag">واجب منزلي</span><h3>📐 واجب مادة الرياضيات</h3><p>حل مجموعة التمارين المحددة من موضوع الفصل الحالي. هذا الإعلان تجريبي.</p><small class="muted">نموذج إعلان — 27 تشرين الثاني 2026</small></div>
-      <div class="content-card"><span class="tag">تنبيه امتحاني</span><h3>🧪 مراجعة مادة الكيمياء</h3><p>يرجى مراجعة التعاريف والقوانين والأمثلة المحلولة استعداداً للاختبار.</p><small class="muted">نموذج إعلان — 26 تشرين الثاني 2026</small></div>
-      <div class="content-card"><span class="tag">مادة إثرائية</span><h3>📘 مصادر مساعدة</h3><p>يمكن إضافة روابط الملخصات والمواد التعليمية المعتمدة من المدرسين هنا.</p></div>
-    </section>
-
-    <section class="page" id="adminPage">
-      <div class="page-heading"><div><h1>التبليغات الإدارية</h1><p>الإعلانات والتنويهات المدرسية</p></div><button class="back-home" data-page="home">الرئيسية ←</button></div>
-      <div class="content-card"><h3>📢 إعلان إداري</h3><p>تذكير الطلبة بالالتزام بالتعليمات المدرسية والمحافظة على النظام العام داخل المدرسة.</p><small class="muted">إعلان افتراضي للعرض</small></div>
-      <div class="content-card"><h3>🏫 تنويه</h3><p>يمكن تخصيص هذا القسم لنشر توجيهات الإدارة ومواعيد الاجتماعات والأنشطة المدرسية.</p><small class="muted">إعلان افتراضي للعرض</small></div>
-    </section>
-
-    <section class="page" id="libraryPage">
-      <div class="page-heading"><div><h1>المكتبة الإلكترونية</h1><p>نماذج لتصنيف الكتب والملخصات الدراسية</p></div><button class="back-home" data-page="home">الرئيسية ←</button></div>
-      <div class="book-grid">
-        <div class="book"><div class="book-cover">📘</div><b>كتاب الرياضيات</b><small>السادس العلمي</small><span class="status">نموذج تجريبي</span></div>
-        <div class="book"><div class="book-cover">📗</div><b>كتاب الفيزياء</b><small>السادس العلمي</small><span class="status">نموذج تجريبي</span></div>
-        <div class="book"><div class="book-cover">📙</div><b>كتاب الكيمياء</b><small>السادس العلمي</small><span class="status">نموذج تجريبي</span></div>
-        <div class="book"><div class="book-cover">📕</div><b>كتاب الأحياء</b><small>السادس العلمي</small><span class="status">نموذج تجريبي</span></div>
-        <div class="book"><div class="book-cover">📒</div><b>اللغة العربية</b><small>السادس العلمي</small><span class="status">نموذج تجريبي</span></div>
-        <div class="book"><div class="book-cover">📓</div><b>اللغة الإنكليزية</b><small>السادس العلمي</small><span class="status">نموذج تجريبي</span></div>
-      </div>
-      <div class="demo-strip">هذه بطاقات عرض فقط؛ ملفات PDF الفعلية تُضاف بعد توفير النسخ المعتمدة.</div>
-    </section>
-
-    <section class="page" id="studentPage">
-      <div class="page-heading"><div><h1>ملف الطالب</h1><p>تصور تجريبي لواجهة بيانات الطالب</p></div><button class="back-home" data-page="home">الرئيسية ←</button></div>
       <div class="content-card">
-        <div class="profile-head"><div class="avatar">👤</div><div><b>طالب تجريبي</b><small>السادس العلمي — الشعبة أ</small></div><span class="status">حساب افتراضي</span></div>
-        <div class="profile-grid">
-          <div class="profile-field"><small>الرقم المدرسي</small><b>000000</b></div>
-          <div class="profile-field"><small>العام الدراسي</small><b>2026 — 2027</b></div>
-          <div class="profile-field"><small>مجموع الدرجات</small><b>افتراضي</b></div>
-          <div class="profile-field"><small>الحضور</small><b>افتراضي</b></div>
+        <h3>📅 جدول الحصص الدراسية</h3>
+        <p>مدة الحصة 45 دقيقة، والاستراحة بين الحصص 5 دقائق.</p>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>الحصة</th>
+                <th>المادة</th>
+                <th>المدرس</th>
+                <th>الوقت</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              <tr>
+                <td>الأولى</td>
+                <td>اللغة العربية</td>
+                <td>الأستاذ لؤي الكعبي</td>
+                <td dir="ltr">08:00 – 08:45</td>
+              </tr>
+              <tr>
+                <td colspan="4" class="break-cell">☕ استراحة 5 دقائق</td>
+              </tr>
+
+              <tr>
+                <td>الثانية</td>
+                <td>اللغة الإنكليزية</td>
+                <td>الأستاذ مصطفى هاني</td>
+                <td dir="ltr">08:50 – 09:35</td>
+              </tr>
+              <tr>
+                <td colspan="4" class="break-cell">☕ استراحة 5 دقائق</td>
+              </tr>
+
+              <tr>
+                <td>الثالثة</td>
+                <td>الكيمياء</td>
+                <td>الأستاذ عباس المسلماني</td>
+                <td dir="ltr">09:40 – 10:25</td>
+              </tr>
+              <tr>
+                <td colspan="4" class="break-cell">☕ استراحة 5 دقائق</td>
+              </tr>
+
+              <tr>
+                <td>الرابعة</td>
+                <td>الأحياء</td>
+                <td>الأستاذ هاني عطية</td>
+                <td dir="ltr">10:30 – 11:15</td>
+              </tr>
+              <tr>
+                <td colspan="4" class="break-cell">☕ استراحة 5 دقائق</td>
+              </tr>
+
+              <tr>
+                <td>الخامسة</td>
+                <td>الفيزياء</td>
+                <td>الأستاذ عدنان الحميداوي</td>
+                <td dir="ltr">11:20 – 12:05</td>
+              </tr>
+            </tbody>
+          </table>
         </div>
       </div>
-      <div class="content-card"><h3>📊 نموذج سجل الدرجات</h3><table class="data-table"><thead><tr><th>المادة</th><th>درجة نموذجية</th><th>الحالة</th></tr></thead><tbody>
-        <tr><td>الرياضيات</td><td>88</td><td><span class="status">نموذج</span></td></tr>
-        <tr><td>الفيزياء</td><td>91</td><td><span class="status">نموذج</span></td></tr>
-        <tr><td>الكيمياء</td><td>85</td><td><span class="status">نموذج</span></td></tr>
-      </tbody></table></div>
+
+      <div class="content-card">
+        <h3>⏱️ نظام الدوام</h3>
+        <p>
+          بداية الدرس الأول: 08:00 صباحاً.<br>
+          مدة كل درس: 45 دقيقة.<br>
+          مدة الاستراحة بين الدروس: 5 دقائق.<br>
+          نهاية الدرس الخامس: 12:05 ظهراً.
+        </p>
+      </div>
+
     </section>
 
+    <!-- الجدول الأسبوعي -->
+    <section class="page" id="weeklyPage">
+      <div class="page-heading">
+        <div>
+          <h1>الجدول الأسبوعي</h1>
+          <p>نموذج توضيحي قابل للتعديل بعد اعتماد المدرسة</p>
+        </div>
+        <button class="back-home" data-page="home">الرئيسية ←</button>
+      </div>
+
+      <div class="content-card">
+        <h3>السادس العلمي — نموذج تجريبي</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>اليوم</th>
+                <th>الأولى</th>
+                <th>الثانية</th>
+                <th>الثالثة</th>
+                <th>الرابعة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>الأحد</td><td>عربي</td><td>إنكليزي</td><td>كيمياء</td><td>أحياء</td></tr>
+              <tr><td>الاثنين</td><td>فيزياء</td><td>عربي</td><td>رياضيات</td><td>إنكليزي</td></tr>
+              <tr><td>الثلاثاء</td><td>كيمياء</td><td>أحياء</td><td>فيزياء</td><td>عربي</td></tr>
+              <tr><td>الأربعاء</td><td>إنكليزي</td><td>رياضيات</td><td>كيمياء</td><td>فيزياء</td></tr>
+              <tr><td>الخميس</td><td>أحياء</td><td>عربي</td><td>إنكليزي</td><td>رياضيات</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="demo-strip">
+        توزيع المواد الأسبوعي أعلاه افتراضي وليس جدولاً رسمياً معتمداً.
+      </div>
+    </section>
+
+    <!-- التواصل مع المدرسين -->
+    <section class="page" id="messagesPage">
+      <div class="page-heading">
+        <div>
+          <h1>التواصل مع المدرسين</h1>
+          <p>عرض تجريبي لشكل المحادثات التعليمية</p>
+        </div>
+        <button class="back-home" data-page="home">الرئيسية ←</button>
+      </div>
+
+      <div class="content-card">
+        <h3>💬 محادثة نموذجية — مدرس الفيزياء</h3>
+
+        <div class="message">
+          <b>الطالب — حساب افتراضي</b>
+          <p>السلام عليكم أستاذ، هل يشمل الامتحان مسائل الفصل الأول؟</p>
+          <small>09:15 صباحاً</small>
+        </div>
+
+        <div class="message mine">
+          <b>الأستاذ — حساب افتراضي</b>
+          <p>وعليكم السلام. نعم، المراجعة تشمل القوانين والمسائل المحددة في المنهج.</p>
+          <small>09:22 صباحاً</small>
+        </div>
+
+        <div class="message">
+          <b>الطالب — حساب افتراضي</b>
+          <p>شكراً أستاذ.</p>
+          <small>09:25 صباحاً</small>
+        </div>
+      </div>
+
+      <div class="demo-strip">
+        المحادثات هنا أمثلة شكلية فقط. لا يتم إرسال رسائل حقيقية في هذه النسخة.
+      </div>
+    </section>
+
+    <!-- التبليغات العلمية -->
+    <section class="page" id="scientificPage">
+      <div class="page-heading">
+        <div>
+          <h1>التبليغات العلمية</h1>
+          <p>الواجبات والمراجعات والتنبيهات الدراسية</p>
+        </div>
+        <button class="back-home" data-page="home">الرئيسية ←</button>
+      </div>
+
+      <div class="content-card">
+        <span class="tag">واجب منزلي</span>
+        <h3>📐 واجب مادة الرياضيات</h3>
+        <p>حل مجموعة التمارين المحددة من موضوع الفصل الحالي. هذا الإعلان تجريبي.</p>
+        <small class="muted">نموذج إعلان</small>
+      </div>
+
+      <div class="content-card">
+        <span class="tag">تنبيه امتحاني</span>
+        <h3>🧪 مراجعة مادة الكيمياء</h3>
+        <p>يرجى مراجعة التعاريف والقوانين والأمثلة المحلولة استعداداً للاختبار.</p>
+        <small class="muted">نموذج إعلان</small>
+      </div>
+
+      <div class="content-card">
+        <span class="tag">مادة إثرائية</span>
+        <h3>📘 مصادر مساعدة</h3>
+        <p>يمكن إضافة روابط الملخصات والمواد التعليمية المعتمدة من المدرسين هنا.</p>
+      </div>
+    </section>
+
+    <!-- التبليغات الإدارية -->
+    <section class="page" id="adminPage">
+      <div class="page-heading">
+        <div>
+          <h1>التبليغات الإدارية</h1>
+          <p>الإعلانات والتنويهات المدرسية</p>
+        </div>
+        <button class="back-home" data-page="home">الرئيسية ←</button>
+      </div>
+
+      <div class="content-card">
+        <h3>📢 إعلان إداري</h3>
+        <p>تذكير الطلبة بالالتزام بالتعليمات المدرسية والمحافظة على النظام العام داخل المدرسة.</p>
+        <small class="muted">إعلان افتراضي للعرض</small>
+      </div>
+
+      <div class="content-card">
+        <h3>🏫 تنويه</h3>
+        <p>يمكن تخصيص هذا القسم لنشر توجيهات الإدارة ومواعيد الاجتماعات والأنشطة المدرسية.</p>
+        <small class="muted">إعلان افتراضي للعرض</small>
+      </div>
+    </section>
+
+    <!-- المكتبة -->
+    <section class="page" id="libraryPage">
+      <div class="page-heading">
+        <div>
+          <h1>المكتبة الإلكترونية</h1>
+          <p>كتب ومواد تعليمية حسب المرحلة والمادة</p>
+        </div>
+        <button class="back-home" data-page="home">الرئيسية ←</button>
+      </div>
+
+      <div class="book-grid">
+        <div class="book">
+          <div class="book-cover">📘</div>
+          <b>كتاب الرياضيات</b>
+          <small>السادس العلمي</small>
+          <span class="status">نموذج تجريبي</span>
+        </div>
+
+        <div class="book">
+          <div class="book-cover">📗</div>
+          <b>كتاب الفيزياء</b>
+          <small>السادس العلمي</small>
+          <span class="status">نموذج تجريبي</span>
+        </div>
+
+        <div class="book">
+          <div class="book-cover">📙</div>
+          <b>كتاب الكيمياء</b>
+          <small>السادس العلمي</small>
+          <span class="status">نموذج تجريبي</span>
+        </div>
+
+        <div class="book">
+          <div class="book-cover">📕</div>
+          <b>كتاب الأحياء</b>
+          <small>السادس العلمي</small>
+          <span class="status">نموذج تجريبي</span>
+        </div>
+
+        <div class="book">
+          <div class="book-cover">📒</div>
+          <b>اللغة العربية</b>
+          <small>السادس العلمي</small>
+          <span class="status">نموذج تجريبي</span>
+        </div>
+
+        <div class="book">
+          <div class="book-cover">📓</div>
+          <b>اللغة الإنكليزية</b>
+          <small>السادس العلمي</small>
+          <span class="status">نموذج تجريبي</span>
+        </div>
+      </div>
+
+      <div class="demo-strip">
+        هذه بطاقات عرض فقط؛ ملفات PDF الفعلية تُضاف بعد توفير النسخ المعتمدة.
+      </div>
+    </section>
+
+    <!-- ملف الطالب -->
+    <section class="page" id="studentPage">
+      <div class="page-heading">
+        <div>
+          <h1>ملف الطالب</h1>
+          <p>تصور تجريبي لواجهة بيانات الطالب</p>
+        </div>
+        <button class="back-home" data-page="home">الرئيسية ←</button>
+      </div>
+
+      <div class="content-card">
+        <div class="profile-head">
+          <div class="avatar">👤</div>
+          <div>
+            <b>طالب تجريبي</b>
+            <small>السادس العلمي — الشعبة أ</small>
+          </div>
+          <span class="status">حساب افتراضي</span>
+        </div>
+
+        <div class="profile-grid">
+          <div class="profile-field">
+            <small>الرقم المدرسي</small>
+            <b>000000</b>
+          </div>
+          <div class="profile-field">
+            <small>العام الدراسي</small>
+            <b>2026 — 2027</b>
+          </div>
+          <div class="profile-field">
+            <small>مجموع الدرجات</small>
+            <b>افتراضي</b>
+          </div>
+          <div class="profile-field">
+            <small>الحضور</small>
+            <b>افتراضي</b>
+          </div>
+        </div>
+      </div>
+
+      <div class="content-card">
+        <h3>📊 نموذج سجل الدرجات</h3>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>المادة</th>
+                <th>درجة نموذجية</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>الرياضيات</td><td>88</td><td><span class="status">نموذج</span></td></tr>
+              <tr><td>الفيزياء</td><td>91</td><td><span class="status">نموذج</span></td></tr>
+              <tr><td>الكيمياء</td><td>85</td><td><span class="status">نموذج</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- عن المدرسة -->
     <section class="page" id="aboutPage">
-      <div class="page-heading"><div><h1>عن إعدادية كربلاء</h1><p>هوية المدرسة وتاريخها</p></div><button class="back-home" data-page="home">الرئيسية ←</button></div>
+      <div class="page-heading">
+        <div>
+          <h1>عن إعدادية كربلاء</h1>
+          <p>هوية المدرسة وتاريخها</p>
+        </div>
+        <button class="back-home" data-page="home">الرئيسية ←</button>
+      </div>
+
       <div class="content-card" style="text-align:center;padding:30px">
-        <img src="./assets/school-logo-icon.png" alt="شعار المدرسة" style="width:110px;height:110px;object-fit:contain">
+        <img
+          src="./assets/school-logo-icon.png"
+          alt="شعار المدرسة"
+          style="width:110px;height:110px;object-fit:contain"
+        >
         <h3 style="font-size:20px;color:var(--primary-dark)">إعدادية كربلاء</h3>
         <div style="font-size:34px;font-weight:900;color:var(--primary)">1930</div>
-        <p>صرح تربوي عريق، تسعى هذه البوابة التجريبية إلى تقديم تصور رقمي موحد للخدمات والمعلومات المدرسية، بما يدعم التواصل والتنظيم والوصول إلى المواد التعليمية.</p>
+        <p>
+          صرح تربوي عريق، تسعى هذه البوابة التجريبية إلى تقديم تصور رقمي موحد للخدمات والمعلومات المدرسية، بما يدعم التواصل والتنظيم والوصول إلى المواد التعليمية.
+        </p>
       </div>
-      <div class="content-card"><h3>رؤية البوابة</h3><p>توفير واجهة رقمية منظمة تجمع الجداول والتبليغات والمكتبة والخدمات الطلابية في مكان واحد، على أن تُعتمد البيانات والوظائف النهائية من إدارة المدرسة.</p></div>
+
+      <div class="content-card">
+        <h3>رؤية البوابة</h3>
+        <p>
+          توفير واجهة رقمية منظمة تجمع الجداول والتبليغات والمكتبة والخدمات الطلابية في مكان واحد، على أن تُعتمد البيانات والوظائف النهائية من إدارة المدرسة.
+        </p>
+      </div>
     </section>
+
   </main>
 
-  <footer>إعدادية كربلاء <span>•</span> العلم والمعرفة منذ 1930</footer>
+  <footer>
+    إعدادية كربلاء • العلم والمعرفة منذ 1930
+  </footer>
+
 </div>
 
 <div class="shade" id="shade"></div>
+
 <aside class="drawer" id="drawer">
   <div class="drawer-head">
     <img src="./assets/school-logo-icon.png" alt="شعار المدرسة">
-    <div><b>إعدادية كربلاء</b><small>البوابة الإلكترونية</small></div>
+    <div>
+      <b>إعدادية كربلاء</b>
+      <small>البوابة الإلكترونية</small>
+    </div>
     <button id="closeBtn" aria-label="إغلاق القائمة">×</button>
   </div>
+
   <div class="drawer-label">القائمة الرئيسية</div>
+
   <button class="nav-item" data-page="home">⌂ <span>الرئيسية</span></button>
   <button class="nav-item" data-page="student">👤 <span>ملف الطالب</span></button>
   <button class="nav-item" data-page="daily">📅 <span>الجدول اليومي</span></button>
@@ -364,9 +1425,13 @@
 
 <script>
   window.addEventListener("load", () => {
-    setTimeout(() => document.getElementById("schoolSplash")?.classList.add("hide"), 1300);
+    setTimeout(() => {
+      document.getElementById("schoolSplash")?.classList.add("hide");
+    }, 1300);
   });
 </script>
+
 <script src="./app.js"></script>
+
 </body>
 </html>
